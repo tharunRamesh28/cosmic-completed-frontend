@@ -2,6 +2,9 @@ User-agent: *
 Allow: /
 Disallow: /admin
 Disallow: /admin-login
+Disallow: /login
+Disallow: /signup
+Disallow: /forgot-password
 Disallow: /my-requests
 Disallow: /auth/callback
 

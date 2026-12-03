@@ -64,6 +64,96 @@ function AppContent() {
     normalizedPath === '/signup' ||
     normalizedPath === '/forgot-password';
 
+  // Dynamic per-route SEO metadata (title, description, canonical, robots, Open Graph)
+  useEffect(() => {
+    const seoMap: Record<string, { title: string; description: string; noindex?: boolean }> = {
+      '/': {
+        title: 'Zen Autonomous Systems — Idea to Product',
+        description:
+          'End-to-end product engineering studio transforming ambitious ideas into working hardware, robotics, IoT, CAD, and web systems.',
+      },
+      '/works': {
+        title: 'Engineering Works & Prototypes | Zen Autonomous Systems',
+        description:
+          'Explore real-world robotics, IoT, embedded systems, and CAD engineering prototypes built by Zen Autonomous Systems.',
+      },
+      '/services': {
+        title: 'Engineering Services | Zen Autonomous Systems',
+        description:
+          'Custom PCB hardware, IoT connectivity, robotics, industrial CAD design, and full-stack web engineering services.',
+      },
+      '/about': {
+        title: 'About Our Engineering Team | Zen Autonomous Systems',
+        description:
+          'Meet the founders and embedded systems, CAD, and robotics engineers behind Zen Autonomous Systems.',
+      },
+      '/pricing': {
+        title: 'Engagement Models & Pricing | Zen Autonomous Systems',
+        description:
+          'Transparent rapid, standard, and extended product engineering timelines tailored for hardware and software teams.',
+      },
+      '/order': {
+        title: 'Start a Project | Zen Autonomous Systems',
+        description:
+          'Commission custom hardware, IoT, robotics, CAD, or software engineering with Zen Autonomous Systems.',
+      },
+      '/start-a-project': {
+        title: 'Start a Project | Zen Autonomous Systems',
+        description:
+          'Commission custom hardware, IoT, robotics, CAD, or software engineering with Zen Autonomous Systems.',
+      },
+    };
+
+    const isPrivateRoute =
+      normalizedPath === '/admin' ||
+      normalizedPath.startsWith('/admin/') ||
+      normalizedPath === '/admin-login' ||
+      normalizedPath === '/login' ||
+      normalizedPath === '/signup' ||
+      normalizedPath === '/forgot-password' ||
+      normalizedPath === '/my-requests' ||
+      normalizedPath === '/auth/callback';
+
+    const routeMeta = seoMap[normalizedPath] || (
+      normalizedPath.startsWith('/works/')
+        ? {
+            title: 'Project Case Study | Zen Autonomous Systems',
+            description:
+              'Detailed hardware, firmware, and engineering case study from Zen Autonomous Systems.',
+          }
+        : {
+            title: 'Zen Autonomous Systems — Idea to Product',
+            description:
+              'End-to-end product engineering studio for hardware, robotics, IoT, CAD, and web systems.',
+            noindex: isPrivateRoute,
+          }
+    );
+
+    const noindex = isPrivateRoute || Boolean(routeMeta.noindex);
+    document.title = routeMeta.title;
+
+    const setMeta = (selector: string, attr: 'name' | 'property', key: string, content: string) => {
+      let el = document.querySelector<HTMLMetaElement>(selector);
+      if (!el) {
+        el = document.createElement('meta');
+        el.setAttribute(attr, key);
+        document.head.appendChild(el);
+      }
+      el.setAttribute('content', content);
+    };
+
+    setMeta('meta[name="description"]', 'name', 'description', routeMeta.description);
+    setMeta('meta[name="robots"]', 'name', 'robots', noindex ? 'noindex, nofollow' : 'index, follow');
+    setMeta('meta[property="og:title"]', 'property', 'og:title', routeMeta.title);
+    setMeta('meta[property="og:description"]', 'property', 'og:description', routeMeta.description);
+    setMeta('meta[name="twitter:title"]', 'name', 'twitter:title', routeMeta.title);
+
+    const canonicalEl = document.querySelector<HTMLLinkElement>('link[rel="canonical"]');
+    if (canonicalEl) {
+      canonicalEl.setAttribute('href', `${window.location.origin}${normalizedPath === '/' ? '/' : normalizedPath}`);
+    }
+  }, [normalizedPath]);
+
   // Route handling:
   // /admin requires admin privileges.
   if (normalizedPath === '/admin' || normalizedPath.startsWith('/admin/')) {
