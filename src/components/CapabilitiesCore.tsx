@@ -476,12 +476,12 @@ export const CapabilitiesCore: React.FC<CapabilitiesCoreProps> = ({ onStartProje
 
     // 2. MOBILE: SCROLL-BASED CARD HIGHLIGHTING & HEADING RIGHT-TO-LEFT REVEAL (max-width: 767px)
     mm.add('(max-width: 767px)', () => {
-      // Right-to-left scroll-driven entrance for "WHAT WE BUILD" heading on mobile
+      // Right-to-left scroll-driven entrance for "WHAT WE BUILD" heading on mobile (right edge to left edge)
       if (mobileHeadingRef.current) {
         gsap.fromTo(
           mobileHeadingRef.current,
           {
-            x: 90,
+            x: () => window.innerWidth,
             opacity: 0,
           },
           {
@@ -490,8 +490,8 @@ export const CapabilitiesCore: React.FC<CapabilitiesCoreProps> = ({ onStartProje
             ease: 'power2.out',
             scrollTrigger: {
               trigger: mobileHeaderRef.current || mobileHeadingRef.current,
-              start: 'top 88%',
-              end: 'top 48%',
+              start: 'top 92%',
+              end: 'top 42%',
               scrub: 1.2,
               invalidateOnRefresh: true,
             },
