@@ -70,7 +70,7 @@ export const HeroParallax: React.FC<HeroParallaxProps> = ({
     springConfig
   );
   const translateY = useSpring(
-    useTransform(scrollYProgress, [0, 0.2], isMobile ? [-220, 24] : [-700, 300]),
+    useTransform(scrollYProgress, [0, 0.2], isMobile ? [-520, 20] : [-700, 300]),
     springConfig
   );
 
@@ -79,7 +79,7 @@ export const HeroParallax: React.FC<HeroParallaxProps> = ({
       ref={containerRef}
       className="min-h-[145vh] sm:min-h-[240vh] lg:min-h-[290vh] py-6 sm:py-16 overflow-hidden antialiased relative flex flex-col self-auto [perspective:1000px] [transform-style:preserve-3d]"
     >
-      {header}
+      <div className="relative z-10">{header}</div>
 
       <motion.div
         style={{
