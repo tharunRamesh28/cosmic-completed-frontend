@@ -641,7 +641,7 @@ function formatFileSize(bytes: number | null): string {
                 {adminUser?.user_metadata?.full_name || 'Administrator'}
               </div>
               <div className="font-mono-tech text-[10px] text-neutral-400 truncate">
-                {adminUser?.email || 'admin@zentechsolutions.com'}
+                {adminUser?.email || 'zenautonomoussystems@gmail.com'}
               </div>
             </div>
           </div>

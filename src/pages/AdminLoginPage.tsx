@@ -182,7 +182,7 @@ export const AdminLoginPage: React.FC = () => {
                   required
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  placeholder="admin@zentechsolutions.com"
+                  placeholder="zenautonomoussystems@gmail.com"
                   autoComplete="email"
                   className="w-full bg-[#f9faf7] border border-[#c4c7c7] rounded-lg pl-10 pr-3.5 py-3 text-sm font-display-tech text-black focus:outline-none focus:border-black transition-colors"
                 />
