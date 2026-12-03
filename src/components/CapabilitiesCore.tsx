@@ -482,17 +482,17 @@ export const CapabilitiesCore: React.FC<CapabilitiesCoreProps> = ({ onStartProje
           mobileHeadingRef.current,
           {
             x: () => window.innerWidth,
-            opacity: 0,
+            opacity: 0.25,
           },
           {
             x: 0,
             opacity: 1,
-            ease: 'power2.out',
+            ease: 'none',
             scrollTrigger: {
               trigger: mobileHeaderRef.current || mobileHeadingRef.current,
-              start: 'top 92%',
-              end: 'top 42%',
-              scrub: 1.2,
+              start: 'top 96%',
+              end: 'top 25%',
+              scrub: 1.8,
               invalidateOnRefresh: true,
             },
           }
