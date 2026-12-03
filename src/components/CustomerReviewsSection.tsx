@@ -74,7 +74,7 @@ export const CustomerReviewsSection: React.FC = () => {
             CUSTOMER REVIEWS.
           </h2>
           <p className="font-display-tech text-base sm:text-lg text-[#444748] leading-relaxed">
-            Real feedback from innovators, engineering teams, and startups who build with Zen Tech Solutions.
+            Real feedback from innovators, engineering teams, and startups who build with Zen Autonomous Systems.
           </p>
         </div>
 
@@ -122,7 +122,7 @@ export const CustomerReviewsSection: React.FC = () => {
             Be the First to Review Us
           </h3>
           <p className="font-display-tech text-sm text-[#444748] leading-relaxed mb-6 max-w-md mx-auto">
-            Have you collaborated with Zen Tech Solutions on electronics, robotics, IoT, or product prototyping? Share your experience with future partners.
+            Have you collaborated with Zen Autonomous Systems on electronics, robotics, IoT, or product prototyping? Share your experience with future partners.
           </p>
           <button
             onClick={openReviewModal}

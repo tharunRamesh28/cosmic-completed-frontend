@@ -391,7 +391,7 @@ export const ReviewModal: React.FC = () => {
                 <textarea
                   required
                   rows={4}
-                  placeholder="Share details of your collaboration with Zen Tech Solutions..."
+                  placeholder="Share details of your collaboration with Zen Autonomous Systems..."
                   value={reviewText}
                   onChange={(e) => setReviewText(e.target.value)}
                   maxLength={1000}

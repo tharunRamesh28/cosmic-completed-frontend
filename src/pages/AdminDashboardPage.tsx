@@ -515,13 +515,13 @@ function formatFileSize(bytes: number | null): string {
             <Link to="/" className="flex items-center gap-2 hover:opacity-85">
               <img 
                 src="/zen_tech_icon.jpg" 
-                alt="Zen Tech Solutions" 
+                alt="Zen Autonomous Systems" 
                 className="w-7 h-7 object-contain rounded-md shrink-0"
               />
               <img
                 src="/zen_tech_wordmark.png"
-                alt="ZEN TECH SOLUTIONS"
-                className="h-6 w-auto object-contain"
+                alt="ZEN AUTONOMOUS SYSTEMS"
+                className="h-5 w-auto max-w-[162px] object-contain"
               />
             </Link>
           </div>
@@ -671,13 +671,13 @@ function formatFileSize(bytes: number | null): string {
                 <div className="flex items-center gap-2">
                   <img 
                     src="/zen_tech_icon.jpg" 
-                    alt="Zen Tech Solutions" 
+                    alt="Zen Autonomous Systems" 
                     className="w-6 h-6 object-contain rounded-md shrink-0"
                   />
                   <img
                     src="/zen_tech_wordmark.png"
-                    alt="ZEN TECH SOLUTIONS"
-                    className="h-5 w-auto object-contain"
+                    alt="ZEN AUTONOMOUS SYSTEMS"
+                    className="h-4 w-auto max-w-[140px] object-contain"
                   />
                 </div>
                 <button
@@ -902,7 +902,7 @@ function formatFileSize(bytes: number | null): string {
                     CONTROL CENTER
                   </h2>
                   <p className="text-xs text-neutral-500 mt-1">
-                    Real-time operational telemetry and client project submissions for Zen Tech Solutions.
+                    Real-time operational telemetry and client project submissions for Zen Autonomous Systems.
                   </p>
                 </div>
                 <div className="flex flex-wrap items-center gap-2.5 self-start sm:self-auto">
@@ -1084,7 +1084,7 @@ function formatFileSize(bytes: number | null): string {
                     MANAGE SUBMISSIONS
                   </h2>
                   <p className="text-xs text-neutral-500 mt-1">
-                    Manage and review technology projects submitted through Zen Tech Solutions.
+                    Manage and review technology projects submitted through Zen Autonomous Systems.
                   </p>
                 </div>
 
@@ -1345,7 +1345,7 @@ function formatFileSize(bytes: number | null): string {
                     CUSTOMER REVIEWS
                   </h2>
                   <p className="text-xs text-neutral-500 mt-1">
-                    Moderate client reviews and manage testimonials published to the live ZenTech website.
+                    Moderate client reviews and manage testimonials published to the live Zen Autonomous Systems website.
                   </p>
                 </div>
 

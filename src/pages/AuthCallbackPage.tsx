@@ -80,13 +80,13 @@ export const AuthCallbackPage: React.FC = () => {
         <div className="w-12 h-12 rounded-xl bg-white border border-[#c4c7c7] mx-auto flex items-center justify-center mb-4 p-1">
           <img 
             src="/zen_tech_icon.jpg" 
-            alt="Zen Tech Solutions" 
+            alt="Zen Autonomous Systems" 
             className="w-full h-full object-contain rounded-md"
           />
         </div>
 
-        <h1 className="font-display-tech text-xl font-bold tracking-tight text-black mb-1">
-          ZEN TECH SOLUTIONS
+        <h1 className="font-display-tech text-lg sm:text-xl font-bold tracking-tight text-black mb-1">
+          ZEN AUTONOMOUS SYSTEMS
         </h1>
         <p className="font-mono-tech text-[11px] font-bold text-[#476800] uppercase tracking-wider mb-6">
           AUTHENTICATING

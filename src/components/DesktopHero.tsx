@@ -566,8 +566,8 @@ export const DesktopHero: React.FC<DesktopHeroProps> = ({ onStartProject, onExpl
                   CORE PHILOSOPHY &amp; DFM PRINCIPLES
                 </span>
               </div>
-              <h2 className="font-display-tech text-3xl lg:text-4xl xl:text-[42px] font-extrabold text-[#000000] tracking-tight">
-                WHY CHOOSE <span className="text-[#476800]">ZEN TECH SOLUTIONS</span>?
+              <h2 className="font-display-tech text-2xl lg:text-3xl xl:text-[38px] font-extrabold text-[#000000] tracking-tight">
+                WHY CHOOSE <span className="text-[#476800]">ZEN AUTONOMOUS SYSTEMS</span>?
               </h2>
               {/* Subtle Scroll to Explore More Cue */}
               <div className="flex items-center justify-center gap-2 mt-2 opacity-65">

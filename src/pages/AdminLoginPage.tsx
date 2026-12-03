@@ -134,7 +134,7 @@ export const AdminLoginPage: React.FC = () => {
           <span>RETURN TO SITE</span>
         </Link>
         <div className="font-mono-tech text-xs text-neutral-400">
-          ZEN TECH SOLUTIONS # SECURITY PORTAL
+          ZEN AUTONOMOUS SYSTEMS # SECURITY PORTAL
         </div>
       </div>
 
@@ -146,8 +146,8 @@ export const AdminLoginPage: React.FC = () => {
             <div className="inline-flex items-center justify-center p-2 rounded-xl bg-white border border-[#e2e4de] mb-4 shadow-xs">
               <img 
                 src="/zen_tech_full_logo.jpg" 
-                alt="Zen Tech Solutions" 
-                className="h-10 object-contain"
+                alt="Zen Autonomous Systems" 
+                className="h-9 sm:h-10 w-auto max-w-full object-contain"
               />
             </div>
             <span className="font-mono-tech text-[10px] text-[#476800] uppercase tracking-widest font-bold block mb-1">
@@ -157,7 +157,7 @@ export const AdminLoginPage: React.FC = () => {
               ADMINISTRATOR LOGIN
             </h1>
             <p className="font-display-tech text-xs text-[#444748] mt-1.5">
-              Secure authentication for Zen Tech Solutions technical management
+              Secure authentication for Zen Autonomous Systems technical management
             </p>
           </div>
 
@@ -237,7 +237,7 @@ export const AdminLoginPage: React.FC = () => {
 
       {/* Footer */}
       <div className="text-center font-mono-tech text-[10px] text-neutral-400">
-        ZEN TECH SOLUTIONS &copy; 2026 # HARDWARE & EMBEDDED SYSTEMS STUDIO
+        ZEN AUTONOMOUS SYSTEMS &copy; 2026 # HARDWARE & EMBEDDED SYSTEMS STUDIO
       </div>
     </div>
   );

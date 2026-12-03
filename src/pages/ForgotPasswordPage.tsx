@@ -74,13 +74,13 @@ export const ForgotPasswordPage: React.FC = () => {
         <div className="flex items-center gap-2.5">
           <img 
             src="/zen_tech_icon.jpg" 
-            alt="Zen Tech Solutions" 
+            alt="Zen Autonomous Systems" 
             className="w-6 h-6 object-contain rounded-md shrink-0"
           />
           <img
             src="/zen_tech_wordmark.png"
-            alt="Zen Tech Solutions"
-            className="h-5 w-auto object-contain bg-white rounded px-1 py-0.5"
+            alt="Zen Autonomous Systems"
+            className="h-4 sm:h-5 w-auto max-w-[165px] object-contain bg-white rounded px-1.5 py-0.5"
           />
         </div>
 
@@ -190,7 +190,7 @@ export const ForgotPasswordPage: React.FC = () => {
       </div>
 
       <div className="relative z-20 pb-6 text-center font-mono-tech text-[10px] text-neutral-600 uppercase tracking-widest">
-        ZEN TECH SOLUTIONS &copy; 2026 # SECURE ACCESS GATEWAY
+        ZEN AUTONOMOUS SYSTEMS &copy; 2026 # SECURE ACCESS GATEWAY
       </div>
     </div>
   );

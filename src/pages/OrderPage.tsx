@@ -251,7 +251,6 @@ export const OrderPage: React.FC = () => {
       setName('');
       setEmail('');
       setPhone('');
-      setCompany('');
       setProjectName('');
       setProjectDescription('');
       setSelectedFiles([]);

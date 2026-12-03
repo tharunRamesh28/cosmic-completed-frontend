@@ -134,7 +134,7 @@ export const Header: React.FC<HeaderProps> = ({
             }}
             className="transition-opacity duration-300 hover:opacity-85 py-1"
             id="header-logo"
-            title="Zen Tech Solutions"
+            title="Zen Autonomous Systems"
           >
             <ZenTechLogo isDarkBg={isCircuitShaderActive} />
           </a>
@@ -157,7 +157,7 @@ export const Header: React.FC<HeaderProps> = ({
                       ? 'border-neutral-700 bg-neutral-900/80 text-neutral-200 hover:border-[#c8f179] hover:text-[#c8f179]'
                       : 'border-[#c4c7c7]/80 bg-white/95 text-[#191c1b] hover:border-black hover:text-black'
                   }`}
-                  title="Meet the engineers behind Zen Tech"
+                  title="Meet the engineers behind Zen Autonomous Systems"
                 >
                   <Users className="w-3.5 h-3.5 text-[#476800]" />
                   <span>MEET OUR TEAM</span>
@@ -281,7 +281,7 @@ export const Header: React.FC<HeaderProps> = ({
                   navigate('/');
                 }}
                 className="hover:opacity-85 transition-opacity py-1"
-                title="Zen Tech Solutions"
+                title="Zen Autonomous Systems"
               >
                 <ZenTechLogo isDarkBg={false} />
               </a>
@@ -429,7 +429,7 @@ export const Header: React.FC<HeaderProps> = ({
                 </blockquote>
                 <p className="font-mono-tech text-xs sm:text-sm font-semibold text-[#191c1b] mt-3 flex items-center gap-2">
                   <span className="w-3.5 h-[2px] bg-[#c8f179]"></span>
-                  <span>— Zen Tech Solutions</span>
+                  <span>— Zen Autonomous Systems</span>
                 </p>
               </div>
 

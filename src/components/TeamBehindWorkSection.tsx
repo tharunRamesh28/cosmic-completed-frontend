@@ -67,7 +67,7 @@ export const TeamBehindWorkSection: React.FC = () => {
               </div>
 
               <p className="font-display-tech text-xs sm:text-sm text-[#444748] leading-relaxed relative z-10">
-                Discover the founders, embedded firmware developers, and robotics architects behind every Zen Tech deployment.
+                Discover the founders, embedded firmware developers, and robotics architects behind every Zen Autonomous Systems deployment.
               </p>
 
               {/* Prominent Meet Our Team CTA Button */}

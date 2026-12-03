@@ -109,7 +109,7 @@ export const SignupPage: React.FC = () => {
 
       {/* Top Bar */}
       <div className="relative z-20 w-full max-w-5xl mx-auto px-6 pt-8 flex items-center justify-between">
-        <Link to="/" className="hover:opacity-85 transition-opacity" title="Zen Tech Solutions">
+        <Link to="/" className="hover:opacity-85 transition-opacity" title="Zen Autonomous Systems">
           <ZenTechLogo isDarkBg={true} size="sm" />
         </Link>
 
@@ -145,7 +145,7 @@ export const SignupPage: React.FC = () => {
               </div>
 
               <p className="font-display-tech text-xs text-neutral-400 mt-1.5 leading-relaxed">
-                Register to access the Zen Tech Solutions workspace.
+                Register to access the Zen Autonomous Systems workspace.
               </p>
             </div>
 
@@ -273,7 +273,7 @@ export const SignupPage: React.FC = () => {
       </div>
 
       <div className="relative z-20 pb-6 text-center font-mono-tech text-[10px] text-neutral-600 uppercase tracking-widest">
-        ZEN TECH SOLUTIONS &copy; 2026 # SECURE ACCESS GATEWAY
+        ZEN AUTONOMOUS SYSTEMS &copy; 2026 # SECURE ACCESS GATEWAY
       </div>
     </div>
   );

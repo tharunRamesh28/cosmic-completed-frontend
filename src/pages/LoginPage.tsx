@@ -133,7 +133,7 @@ export const LoginPage: React.FC = () => {
             navigate('/');
           }}
           className="hover:opacity-85 transition-opacity"
-          title="Zen Tech Solutions"
+          title="Zen Autonomous Systems"
         >
           <ZenTechLogo isDarkBg={false} size="sm" />
         </a>
@@ -157,8 +157,8 @@ export const LoginPage: React.FC = () => {
               <ZenTechLogo isDarkBg={false} size="md" />
             </div>
 
-            <h1 className="font-display-tech text-2xl sm:text-3xl font-black tracking-tight text-black">
-              ZEN TECH SOLUTIONS
+            <h1 className="font-display-tech text-xl sm:text-2xl font-black tracking-tight text-black">
+              ZEN AUTONOMOUS SYSTEMS
             </h1>
 
             <div className="font-mono-tech text-[11px] font-bold text-[#476800] uppercase tracking-widest mt-1">
@@ -166,7 +166,7 @@ export const LoginPage: React.FC = () => {
             </div>
 
             <p className="font-display-tech text-xs text-[#444748] mt-3 leading-relaxed">
-              Sign in with your Google account to access your Zen Tech Solutions projects and client workspace.
+              Sign in with your Google account to access your Zen Autonomous Systems projects and client workspace.
             </p>
           </div>
 
@@ -217,7 +217,7 @@ export const LoginPage: React.FC = () => {
           {/* Footer Card Note */}
           <div className="mt-8 pt-5 border-t border-[#c4c7c7]/30 text-center">
             <span className="font-mono-tech text-[10px] text-neutral-400">
-              ZEN TECH SOLUTIONS • HARDWARE &amp; EMBEDDED SYSTEMS STUDIO
+              ZEN AUTONOMOUS SYSTEMS • HARDWARE &amp; EMBEDDED SYSTEMS STUDIO
             </span>
           </div>
         </div>

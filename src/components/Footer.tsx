@@ -95,7 +95,7 @@ export const Footer: React.FC<FooterProps> = ({ onStartProject }) => {
               <Link
                 to="/"
                 className="inline-flex items-center hover:opacity-90 transition-opacity"
-                title="Zen Tech Solutions"
+                title="Zen Autonomous Systems"
               >
                 <ZenTechLogo isDarkBg={true} size="sm" />
               </Link>
@@ -228,7 +228,7 @@ export const Footer: React.FC<FooterProps> = ({ onStartProject }) => {
 
         {/* Bottom Legal bar */}
         <div className="pt-6 sm:pt-8 border-t border-[#74a81e]/25 flex flex-col sm:flex-row justify-between items-center gap-4 font-mono-tech text-xs text-neutral-400 relative z-10">
-          <p>© 2026 Zen Tech Solutions. All rights reserved.</p>
+          <p>© 2026 Zen Autonomous Systems. All rights reserved.</p>
           <p className="flex items-center gap-2.5">
             <span className="relative flex h-2 w-2">
               <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#c8f179] opacity-75"></span>

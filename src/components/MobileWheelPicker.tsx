@@ -189,8 +189,8 @@ export const MobileWheelPicker: React.FC<MobileWheelPickerProps> = ({
             <span className="w-1.5 h-1.5 rounded-full bg-[#476800]" />
             CORE PHILOSOPHY &amp; DFM PRINCIPLES
           </span>
-          <h2 className="font-display-tech text-2xl sm:text-3xl font-extrabold text-[#000000] tracking-tight">
-            WHY CHOOSE <span className="text-[#476800]">ZEN TECH SOLUTIONS</span>?
+          <h2 className="font-display-tech text-xl sm:text-2xl font-extrabold text-[#000000] tracking-tight">
+            WHY CHOOSE <span className="text-[#476800]">ZEN AUTONOMOUS SYSTEMS</span>?
           </h2>
         </div>
 
@@ -294,8 +294,8 @@ export const MobileWheelPicker: React.FC<MobileWheelPickerProps> = ({
                 CORE PHILOSOPHY &amp; DFM PRINCIPLES
               </span>
             </div>
-            <h2 className="font-display-tech text-2xl sm:text-3xl font-extrabold text-[#000000] tracking-tight leading-tight">
-              WHY CHOOSE <span className="text-[#476800]">ZEN TECH SOLUTIONS</span>?
+            <h2 className="font-display-tech text-xl sm:text-2xl font-extrabold text-[#000000] tracking-tight leading-tight">
+              WHY CHOOSE <span className="text-[#476800]">ZEN AUTONOMOUS SYSTEMS</span>?
             </h2>
           </div>
 
