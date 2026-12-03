@@ -12,12 +12,20 @@ export const supabase = createClient(supabaseUrl, supabasePublishableKey, {
 });
 
 export const AUTHORIZED_ADMIN_UUID = '3f50b8c1-ccfa-4da9-885d-c4e0f61430dc';
+export const AUTHORIZED_ADMIN_UUIDS = [
+  '3f50b8c1-ccfa-4da9-885d-c4e0f61430dc',
+  'f43e9755-bf79-41c3-903d-46166d464e56',
+];
 export const AUTHORIZED_ADMIN_EMAIL = 'zentechsolutionss@gmail.com';
+export const AUTHORIZED_ADMIN_EMAILS = [
+  'zentechsolutionss@gmail.com',
+  'zenautonomoussystems@gmail.com',
+];
 
 export function isAuthorizedAdmin(user: { id?: string | null; email?: string | null } | null | undefined): boolean {
   if (!user) return false;
-  if (user.id === AUTHORIZED_ADMIN_UUID) return true;
-  if (user.email && user.email.toLowerCase() === AUTHORIZED_ADMIN_EMAIL.toLowerCase()) return true;
+  if (user.id && AUTHORIZED_ADMIN_UUIDS.includes(user.id)) return true;
+  if (user.email && AUTHORIZED_ADMIN_EMAILS.includes(user.email.toLowerCase())) return true;
   return false;
 }
 
