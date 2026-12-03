@@ -58,7 +58,7 @@ export const WorksPage: React.FC = () => {
 
   // Parallax Hero Header Component
   const parallaxHeader = (
-    <div className="max-w-[1440px] mx-auto px-6 md:px-16 pt-8 sm:pt-12 pb-12 sm:pb-16 w-full">
+    <div className="max-w-[1440px] mx-auto px-6 md:px-16 pt-6 sm:pt-12 pb-4 sm:pb-16 w-full">
       {/* Eyebrow */}
       <div className="font-mono-tech text-xs text-[#476800] font-bold mb-6 flex items-center gap-2">
         <Link to="/" className="text-[#444748] hover:text-black transition-colors">

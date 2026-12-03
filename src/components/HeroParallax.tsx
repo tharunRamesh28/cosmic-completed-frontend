@@ -1,4 +1,4 @@
-import React, { useRef } from 'react';
+import React, { useRef, useState, useEffect } from 'react';
 import {
   motion,
   useScroll,
@@ -28,6 +28,15 @@ export const HeroParallax: React.FC<HeroParallaxProps> = ({
   const thirdRow = products.slice(10, 15);
 
   const containerRef = useRef<HTMLDivElement>(null);
+  const [isMobile, setIsMobile] = useState<boolean>(() =>
+    typeof window !== 'undefined' ? window.innerWidth < 768 : false
+  );
+
+  useEffect(() => {
+    const onResize = () => setIsMobile(window.innerWidth < 768);
+    window.addEventListener('resize', onResize, { passive: true });
+    return () => window.removeEventListener('resize', onResize);
+  }, []);
 
   const { scrollYProgress } = useScroll({
     target: containerRef,
@@ -61,14 +70,14 @@ export const HeroParallax: React.FC<HeroParallaxProps> = ({
     springConfig
   );
   const translateY = useSpring(
-    useTransform(scrollYProgress, [0, 0.2], [-700, 300]),
+    useTransform(scrollYProgress, [0, 0.2], isMobile ? [-220, 24] : [-700, 300]),
     springConfig
   );
 
   return (
     <div
       ref={containerRef}
-      className="md:h-[240vh] lg:h-[290vh] py-6 sm:py-12 md:py-16 overflow-hidden antialiased relative flex flex-col self-auto md:[perspective:1000px] md:[transform-style:preserve-3d]"
+      className="min-h-[145vh] sm:min-h-[240vh] lg:min-h-[290vh] py-6 sm:py-16 overflow-hidden antialiased relative flex flex-col self-auto [perspective:1000px] [transform-style:preserve-3d]"
     >
       {header}
 
@@ -80,10 +89,10 @@ export const HeroParallax: React.FC<HeroParallaxProps> = ({
           opacity,
           transformStyle: 'preserve-3d',
         }}
-        className="hidden md:block will-change-transform [transform:translateZ(0)]"
+        className="will-change-transform [transform:translateZ(0)]"
       >
         {/* ROW 1: Moves right as user scrolls down */}
-        <motion.div className="flex flex-row-reverse space-x-reverse space-x-8 sm:space-x-12 mb-10 sm:mb-16">
+        <motion.div className="flex flex-row-reverse space-x-reverse space-x-5 sm:space-x-12 mb-5 sm:mb-16">
           {firstRow.map((product) => (
             <ProductCard
               product={product}
@@ -94,7 +103,7 @@ export const HeroParallax: React.FC<HeroParallaxProps> = ({
         </motion.div>
 
         {/* ROW 2: Moves left as user scrolls down */}
-        <motion.div className="flex flex-row space-x-8 sm:space-x-12 mb-10 sm:mb-16">
+        <motion.div className="flex flex-row space-x-5 sm:space-x-12 mb-5 sm:mb-16">
           {secondRow.map((product) => (
             <ProductCard
               product={product}
