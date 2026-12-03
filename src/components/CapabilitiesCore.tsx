@@ -499,7 +499,10 @@ export const CapabilitiesCore: React.FC<CapabilitiesCoreProps> = ({ onStartProje
         );
       }
 
-      const handleScroll = () => {
+      let scrollRafId: number | null = null;
+
+      const updateActiveCard = () => {
+        scrollRafId = null;
         const focalY = window.innerHeight * 0.45;
         let closestId: string | null = null;
         let minDistance = Infinity;
@@ -532,13 +535,20 @@ export const CapabilitiesCore: React.FC<CapabilitiesCoreProps> = ({ onStartProje
         }
       };
 
+      const handleScroll = () => {
+        if (!scrollRafId) {
+          scrollRafId = requestAnimationFrame(updateActiveCard);
+        }
+      };
+
       window.addEventListener('scroll', handleScroll, { passive: true });
       window.addEventListener('resize', handleScroll, { passive: true });
-      handleScroll();
+      updateActiveCard();
 
       return () => {
         window.removeEventListener('scroll', handleScroll);
         window.removeEventListener('resize', handleScroll);
+        if (scrollRafId) cancelAnimationFrame(scrollRafId);
       };
     });
 

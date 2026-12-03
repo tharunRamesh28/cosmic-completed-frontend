@@ -18,12 +18,10 @@ export const MobileHero: React.FC<MobileHeroProps> = ({ onStartProject, onExplor
   const heroTrackRef = useRef<HTMLDivElement>(null);
   const heroContentRef = useRef<HTMLDivElement>(null);
   const robotWrapperRef = useRef<HTMLDivElement>(null);
+  const scrollCueRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
 
   const [reducedMotion, setReducedMotion] = useState<boolean>(false);
-  const [contentOpacity, setContentOpacity] = useState<number>(1);
-  const [contentTranslateY, setContentTranslateY] = useState<number>(0);
-  const [robotCenterOffset, setRobotCenterOffset] = useState<number>(0);
 
   // Frame Cache & Queue State
   const imagesRef = useRef<(HTMLImageElement | null)[]>(new Array(TOTAL_FRAMES).fill(null));
@@ -62,7 +60,7 @@ export const MobileHero: React.FC<MobileHeroProps> = ({ onStartProject, onExplor
     const ctx = canvas.getContext('2d');
     if (!ctx) return;
 
-    const dpr = Math.min(2.0, window.devicePixelRatio || 1);
+    const dpr = Math.min(1.5, window.devicePixelRatio || 1);
     const canvasCssW = canvas.clientWidth || 360;
     const canvasCssH = canvas.clientHeight || 210;
 
@@ -236,23 +234,36 @@ export const MobileHero: React.FC<MobileHeroProps> = ({ onStartProject, onExplor
   const HOLD_TRAVEL = 80;
   const TOTAL_HERO_TRAVEL = ASSEMBLY_TRAVEL + HOLD_TRAVEL;
 
-  // Mobile scroll scrubbing controller
+  // Mobile scroll scrubbing controller (zero React re-renders via direct rAF DOM updates)
   useEffect(() => {
     if (reducedMotion) return;
 
-    const handleScroll = () => {
+    let scrollRafId: number | null = null;
+
+    const applyScroll = () => {
+      scrollRafId = null;
       const scrollY = window.scrollY || window.pageYOffset || 0;
 
       // Hero Content Fade & Translate:
-      // Over the first 200px of scroll, the text smoothly fades and rises slightly
       const fadeProgress = Math.max(0, Math.min(1, scrollY / 200));
-      setContentOpacity(1 - fadeProgress);
-      setContentTranslateY(-fadeProgress * 28);
+      const opacity = 1 - fadeProgress;
+      const translateY = -fadeProgress * 28;
+
+      if (heroContentRef.current) {
+        heroContentRef.current.style.opacity = String(opacity);
+        heroContentRef.current.style.transform = `translate3d(0, ${translateY}px, 0)`;
+        heroContentRef.current.style.pointerEvents = opacity < 0.15 ? 'none' : 'auto';
+      }
+
+      if (scrollCueRef.current) {
+        scrollCueRef.current.style.opacity = String(Math.max(0, opacity));
+      }
 
       // Robot Canvas Centering:
-      // As the text fades, the robot moves smoothly up into the vertical center
       const centerProgress = Math.max(0, Math.min(1, scrollY / ASSEMBLY_TRAVEL));
-      setRobotCenterOffset(-centerProgress * 135);
+      if (robotWrapperRef.current) {
+        robotWrapperRef.current.style.transform = `translate3d(0, ${-centerProgress * 135}px, 0)`;
+      }
 
       // Assembly Frame Scrubbing (0 to 299):
       let targetFrame = 0;
@@ -272,11 +283,20 @@ export const MobileHero: React.FC<MobileHeroProps> = ({ onStartProject, onExplor
       }
     };
 
+    const handleScroll = () => {
+      if (!scrollRafId) {
+        scrollRafId = requestAnimationFrame(applyScroll);
+      }
+    };
+
     window.addEventListener('scroll', handleScroll, { passive: true });
-    handleScroll();
+    applyScroll();
 
     return () => {
       window.removeEventListener('scroll', handleScroll);
+      if (scrollRafId) {
+        cancelAnimationFrame(scrollRafId);
+      }
       if (animFrameIdRef.current) {
         cancelAnimationFrame(animFrameIdRef.current);
       }
@@ -314,14 +334,7 @@ export const MobileHero: React.FC<MobileHeroProps> = ({ onStartProject, onExplor
           <div
             ref={heroContentRef}
             id="hero-mobile"
-            className="w-full max-w-md mx-auto flex flex-col items-center text-center shrink-0 pt-2 sm:pt-3 transition-transform duration-75 ease-out"
-            style={{
-              opacity: reducedMotion ? 1 : contentOpacity,
-              transform: reducedMotion
-                ? 'none'
-                : `translateY(${contentTranslateY}px)`,
-              pointerEvents: contentOpacity < 0.15 ? 'none' : 'auto',
-            }}
+            className="w-full max-w-md mx-auto flex flex-col items-center text-center shrink-0 pt-2 sm:pt-3 will-change-[transform,opacity]"
           >
             {/* 1. Eyebrow Status Badge */}
             <div className="inline-flex items-center gap-2 border border-[#c4c7c7] px-3 py-0.5 rounded-full bg-white/95 backdrop-blur-xs shadow-xs mb-1.5">
@@ -402,12 +415,7 @@ export const MobileHero: React.FC<MobileHeroProps> = ({ onStartProject, onExplor
           {/* Centered with consistent camera distance, full robot visible (base and gripper) */}
           <div
             ref={robotWrapperRef}
-            className="w-full max-w-[360px] mx-auto flex items-center justify-center relative transition-transform duration-100 ease-out"
-            style={{
-              transform: reducedMotion
-                ? 'none'
-                : `translateY(${robotCenterOffset}px)`,
-            }}
+            className="w-full max-w-[360px] mx-auto flex items-center justify-center relative will-change-transform"
           >
             <div className="w-full aspect-[540/304] max-h-[175px] sm:max-h-[220px] flex items-center justify-center relative px-2">
               <canvas
@@ -424,8 +432,8 @@ export const MobileHero: React.FC<MobileHeroProps> = ({ onStartProject, onExplor
 
           {/* C. SCROLL TO EXPLORE CUE (Sentence & Icon) */}
           <div
-            className="w-full flex items-center justify-center gap-1.5 font-mono-tech text-[10px] sm:text-xs text-[#2e312f] tracking-widest uppercase pb-2 pt-1 pointer-events-none transition-opacity duration-300 shrink-0 z-20"
-            style={{ opacity: reducedMotion ? 1 : Math.max(0, contentOpacity) }}
+            ref={scrollCueRef}
+            className="w-full flex items-center justify-center gap-1.5 font-mono-tech text-[10px] sm:text-xs text-[#2e312f] tracking-widest uppercase pb-2 pt-1 pointer-events-none shrink-0 z-20 will-change-opacity"
           >
             <span className="w-1.5 h-1.5 rounded-full bg-[#476800] animate-bounce" />
             <span className="font-bold">Scroll to explore</span>

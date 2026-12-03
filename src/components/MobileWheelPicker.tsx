@@ -76,6 +76,7 @@ export const MobileWheelPicker: React.FC<MobileWheelPickerProps> = ({
         const rect = headingRef.current.getBoundingClientRect();
         if (rect.top <= window.innerHeight + 60) {
           setIsHeadingRevealed(true);
+          window.removeEventListener('scroll', checkReveal);
         }
       }
     };
