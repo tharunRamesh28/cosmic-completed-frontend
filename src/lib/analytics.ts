@@ -2,7 +2,7 @@
 // Set VITE_GA_MEASUREMENT_ID in your environment variables (e.g. Vercel) to activate tracking.
 
 export const GA_MEASUREMENT_ID: string =
-  import.meta.env.VITE_GA_MEASUREMENT_ID || 'G-REPLACE_WITH_ACTUAL_MEASUREMENT_ID';
+  import.meta.env.VITE_GA_MEASUREMENT_ID || 'G-YQ3BHEG597';
 
 let initialized = false;
 let lastTrackedPath: string | null = null;
@@ -49,6 +49,6 @@ export function trackPageView(path: string, title?: string): void {
   window.gtag?.('event', 'page_view', {
     page_path: path,
     page_title: title || document.title,
-    page_location: window.location.href,
+    page_location: `${window.location.origin}${path}`,
   });
 }

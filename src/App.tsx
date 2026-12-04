@@ -156,7 +156,9 @@ function AppContent() {
       canonicalEl.setAttribute('href', `https://zenautonomoussystems.com${normalizedPath === '/' ? '/' : normalizedPath}`);
     }
 
-    trackPageView(normalizedPath, routeMeta.title);
+    if (!isPrivateRoute) {
+      trackPageView(normalizedPath, routeMeta.title);
+    }
   }, [normalizedPath]);
 
   // Route handling:
