@@ -17,6 +17,7 @@ import { ShaderBackground } from './components/ShaderBackground';
 import ClickSpark from './components/ClickSpark';
 import { ErrorBoundary } from './components/ErrorBoundary';
 import { useLenis } from './lib/useLenis';
+import { trackPageView } from './lib/analytics';
 import { ReviewModalProvider } from './lib/ReviewModalContext';
 import { ReviewModal } from './components/ReviewModal';
 import { FloatingReviewButton } from './components/FloatingReviewButton';
@@ -68,9 +69,9 @@ function AppContent() {
   useEffect(() => {
     const seoMap: Record<string, { title: string; description: string; noindex?: boolean }> = {
       '/': {
-        title: 'Zen Autonomous Systems — Idea to Product',
+        title: 'Zen Autonomous Systems | Idea to Product',
         description:
-          'End-to-end product engineering studio transforming ambitious ideas into working hardware, robotics, IoT, CAD, and web systems.',
+          'From concept to CAD, hardware, robotics and intelligent product development. Zen Autonomous Systems turns innovative ideas into practical engineering solutions.',
       },
       '/works': {
         title: 'Engineering Works & Prototypes | Zen Autonomous Systems',
@@ -146,12 +147,16 @@ function AppContent() {
     setMeta('meta[name="robots"]', 'name', 'robots', noindex ? 'noindex, nofollow' : 'index, follow');
     setMeta('meta[property="og:title"]', 'property', 'og:title', routeMeta.title);
     setMeta('meta[property="og:description"]', 'property', 'og:description', routeMeta.description);
+    setMeta('meta[property="og:url"]', 'property', 'og:url', `https://zenautonomoussystems.com${normalizedPath === '/' ? '/' : normalizedPath}`);
     setMeta('meta[name="twitter:title"]', 'name', 'twitter:title', routeMeta.title);
+    setMeta('meta[name="twitter:description"]', 'name', 'twitter:description', routeMeta.description);
 
     const canonicalEl = document.querySelector<HTMLLinkElement>('link[rel="canonical"]');
     if (canonicalEl) {
-      canonicalEl.setAttribute('href', `${window.location.origin}${normalizedPath === '/' ? '/' : normalizedPath}`);
+      canonicalEl.setAttribute('href', `https://zenautonomoussystems.com${normalizedPath === '/' ? '/' : normalizedPath}`);
     }
+
+    trackPageView(normalizedPath, routeMeta.title);
   }, [normalizedPath]);
 
   // Route handling:

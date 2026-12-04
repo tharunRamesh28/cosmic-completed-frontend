@@ -8,6 +8,6 @@ Disallow: /forgot-password
 Disallow: /my-requests
 Disallow: /auth/callback
 
-Sitemap: https://zentechsolutionss.com/sitemap.xml
+Sitemap: https://zenautonomoussystems.com/sitemap.xml
 
 
