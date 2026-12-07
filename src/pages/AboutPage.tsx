@@ -2,6 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { ArrowRight, CheckCircle2, ShieldCheck, ArrowUpRight, Instagram, Linkedin, Mail } from 'lucide-react';
 import { Link } from '../router';
 import { ScrollReveal } from '../components/ScrollReveal';
+import { AboutReviewsMarquee } from '../components/AboutReviewsMarquee';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
@@ -369,6 +370,9 @@ export const AboutPage: React.FC = () => {
           ))}
         </div>
       </div>
+
+      {/* CLIENT REVIEWS CONTINUOUS RIGHT-TO-LEFT LOOP */}
+      <AboutReviewsMarquee />
 
       {/* Return Home Subtle Link */}
       <div className="pt-8 border-t border-[#c4c7c7]/30 flex justify-between items-center font-mono-tech text-xs">
