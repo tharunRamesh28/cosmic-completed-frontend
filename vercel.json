@@ -1,10 +1,9 @@
 {
   "buildCommand": "vite build",
   "outputDirectory": "dist",
-  "cleanUrls": true,
   "rewrites": [
     {
-      "source": "/(.*)",
+      "source": "/((?!assets/|frames/|intro/|.*\\..*).*)",
       "destination": "/index.html"
     }
   ],

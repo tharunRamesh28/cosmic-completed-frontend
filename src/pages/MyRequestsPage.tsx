@@ -344,7 +344,7 @@ export const MyRequestsPage: React.FC = () => {
     completed: submissions.filter((s) => s.status === 'completed').length,
   };
 
-  if (authLoading) {
+  if (authLoading || !user) {
     return (
       <div className="min-h-screen bg-[#f9faf7] flex items-center justify-center font-mono-tech text-xs text-neutral-500">
         <div className="flex items-center gap-3">
