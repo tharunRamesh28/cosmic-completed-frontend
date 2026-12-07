@@ -106,6 +106,24 @@ function formatFileSize(bytes: number | null): string {
   const [rejectionReason, setRejectionReason] = useState<string>('');
   const [actionLoading, setActionLoading] = useState<boolean>(false);
 
+  // Pause global Lenis smooth scroll and lock background scroll while any modal is open
+  useEffect(() => {
+    const isAnyModalOpen = Boolean(
+      selectedProject || projectToAccept || projectToReject || projectToDelete || reviewToDelete
+    );
+    if (isAnyModalOpen) {
+      document.body.style.overflow = 'hidden';
+      (window as any).__lenis?.stop();
+    } else {
+      document.body.style.overflow = '';
+      (window as any).__lenis?.start();
+    }
+    return () => {
+      document.body.style.overflow = '';
+      (window as any).__lenis?.start();
+    };
+  }, [selectedProject, projectToAccept, projectToReject, projectToDelete, reviewToDelete]);
+
 
   // Fetch Submissions from Supabase
   const fetchSubmissions = useCallback(async () => {
@@ -1814,10 +1832,13 @@ function formatFileSize(bytes: number | null): string {
           PROJECT DETAILS PANEL / MODAL
          ========================================================================= */}
       {selectedProject && (
-        <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-4 sm:p-6 overflow-y-auto animate-in fade-in duration-150">
-          <div className="bg-white border border-[#c4c7c7] rounded-2xl max-w-3xl w-full max-h-[92vh] flex flex-col shadow-2xl overflow-hidden my-6">
+        <div
+          data-lenis-prevent
+          className="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-4 sm:p-6 overflow-hidden animate-in fade-in duration-150"
+        >
+          <div className="bg-white border border-[#c4c7c7] rounded-2xl max-w-3xl w-full max-h-[90vh] flex flex-col shadow-2xl overflow-hidden">
             {/* Modal Header */}
-            <div className="px-6 py-5 border-b border-[#c4c7c7]/50 flex items-center justify-between bg-[#f9faf7]">
+            <div className="px-6 py-5 border-b border-[#c4c7c7]/50 flex items-center justify-between bg-[#f9faf7] shrink-0">
               <div>
                 <span className="font-mono-tech text-[10px] text-[#476800] uppercase font-bold tracking-wider block">
                   PROJECT SPECIFICATION PANEL
@@ -1835,7 +1856,10 @@ function formatFileSize(bytes: number | null): string {
             </div>
 
             {/* Modal Body */}
-            <div className="p-6 sm:p-8 overflow-y-auto space-y-6 flex-1 text-xs">
+            <div
+              data-lenis-prevent
+              className="p-6 sm:p-8 overflow-y-auto overscroll-contain min-h-0 space-y-6 flex-1 text-xs"
+            >
               {/* Action Message Feedback */}
               {actionMessage && (
                 <div className="p-3.5 rounded-lg bg-[#f4fbe9] border border-[#c8f179] text-[#2b4000] font-mono-tech text-xs flex items-center gap-2">
@@ -2045,7 +2069,7 @@ function formatFileSize(bytes: number | null): string {
             </div>
 
             {/* Modal Footer */}
-            <div className="px-6 py-4 border-t border-[#c4c7c7]/50 bg-[#f9faf7] flex justify-end">
+            <div className="px-6 py-4 border-t border-[#c4c7c7]/50 bg-[#f9faf7] flex justify-end shrink-0">
               <button
                 onClick={closeProjectDetails}
                 className="bg-black text-white font-mono-tech text-xs font-bold px-6 py-2.5 rounded-lg hover:bg-neutral-800 transition-colors cursor-pointer"
