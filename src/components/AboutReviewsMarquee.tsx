@@ -1,19 +1,33 @@
 import React, { useEffect, useState, useCallback, useMemo } from 'react';
-import { Star, Quote, MessageSquarePlus } from 'lucide-react';
+import { Star, MessageSquarePlus } from 'lucide-react';
 import { supabase } from '../lib/supabase';
 import { useReviewModal } from '../lib/ReviewModalContext';
 
 interface PublicReviewItem {
   id: string;
+  customer_name: string;
   rating: number;
   review_text: string;
   created_at: string;
 }
 
 /**
+ * Strip any embedded email address from stored customer_name (e.g. "Renee Vincent (mail@gmail.com)")
+ * so public reviews never expose visitor email IDs.
+ */
+function getCleanDisplayName(rawName: string | null | undefined): string {
+  if (!rawName) return 'Client';
+  const stripped = rawName
+    .replace(/\s*\([^)]*@[^)]*\)\s*/g, ' ')
+    .replace(/\b[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}\b/g, '')
+    .trim();
+  return stripped || 'Client';
+}
+
+/**
  * Continuous right-to-left looping review marquee for the About Page.
- * Displays ONLY star rating and review quote inside clean boxes —
- * no email addresses, no names, and no admin accept/reject/delete controls.
+ * Displays reviewer avatar initial + clean name + (rating / 5) + stars + review quote box —
+ * with NO email addresses and NO admin accept/reject/delete controls.
  */
 export const AboutReviewsMarquee: React.FC = () => {
   const { openReviewModal, reviewSubmittedCount } = useReviewModal();
@@ -24,7 +38,7 @@ export const AboutReviewsMarquee: React.FC = () => {
     try {
       const { data, error } = await supabase
         .from('customer_reviews')
-        .select('id, rating, review_text, created_at')
+        .select('id, customer_name, rating, review_text, created_at')
         .eq('status', 'approved')
         .order('created_at', { ascending: false });
 
@@ -41,7 +55,6 @@ export const AboutReviewsMarquee: React.FC = () => {
   useEffect(() => {
     fetchApprovedReviews();
 
-    // Real-time subscription so newly approved or updated reviews enter the loop automatically
     const channel = supabase
       .channel('about-page-reviews-loop')
       .on(
@@ -131,34 +144,59 @@ export const AboutReviewsMarquee: React.FC = () => {
             className="animate-marquee-left flex w-max gap-4 sm:gap-5 will-change-transform"
             style={{ animationDuration: `${durationSeconds}s` }}
           >
-            {marqueeLoopItems.map((review, idx) => (
-              <div
-                key={`${review.id}-${idx}`}
-                className="w-[260px] sm:w-[320px] md:w-[350px] shrink-0 bg-white border border-[#c4c7c7]/75 hover:border-black rounded-2xl p-5 sm:p-6 shadow-2xs transition-colors duration-200 flex flex-col justify-between gap-4"
-              >
-                {/* Stars Only */}
-                <div className="flex items-center gap-1" aria-label={`${review.rating} out of 5 stars`}>
-                  {[1, 2, 3, 4, 5].map((s) => (
-                    <Star
-                      key={s}
-                      className={`w-4 h-4 sm:w-[18px] sm:h-[18px] ${
-                        s <= review.rating
-                          ? 'text-amber-400 fill-amber-400'
-                          : 'text-neutral-200 fill-neutral-100'
-                      }`}
-                    />
-                  ))}
-                </div>
+            {marqueeLoopItems.map((review, idx) => {
+              const displayName = getCleanDisplayName(review.customer_name);
+              const initial = displayName.charAt(0).toUpperCase();
+              const numericRating = Number(review.rating || 5).toFixed(1);
 
-                {/* Review Quote Only (No email, no name, no admin actions) */}
-                <div className="relative flex-grow">
-                  <Quote className="w-5 h-5 text-neutral-200 mb-1.5" aria-hidden="true" />
-                  <p className="font-display-tech text-xs sm:text-sm text-[#191c1b] leading-relaxed italic">
-                    &ldquo;{review.review_text}&rdquo;
-                  </p>
+              return (
+                <div
+                  key={`${review.id}-${idx}`}
+                  className="w-[275px] sm:w-[340px] md:w-[370px] shrink-0 bg-white border border-[#c4c7c7]/80 hover:border-black rounded-2xl p-5 sm:p-6 shadow-2xs transition-colors duration-200 flex flex-col justify-between gap-4"
+                >
+                  {/* Top Header: Black Initial Box + Name + Rating Score + Stars (No Email) */}
+                  <div className="flex items-start gap-3 pb-3.5 border-b border-[#c4c7c7]/35">
+                    <div className="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-black text-[#c8f179] font-display-tech font-bold text-sm sm:text-base flex items-center justify-center shrink-0">
+                      {initial}
+                    </div>
+
+                    <div className="min-w-0 flex-1">
+                      <div className="flex items-baseline gap-2 flex-wrap">
+                        <h3 className="font-display-tech text-sm sm:text-base font-bold text-[#000000] truncate">
+                          {displayName}
+                        </h3>
+                        <span className="font-mono-tech text-xs text-[#74786d] shrink-0">
+                          ({numericRating} / 5)
+                        </span>
+                      </div>
+
+                      <div
+                        className="flex items-center gap-0.5 mt-1"
+                        aria-label={`${review.rating} out of 5 stars`}
+                      >
+                        {[1, 2, 3, 4, 5].map((s) => (
+                          <Star
+                            key={s}
+                            className={`w-3.5 h-3.5 sm:w-4 sm:h-4 ${
+                              s <= review.rating
+                                ? 'text-amber-400 fill-amber-400'
+                                : 'text-neutral-200 fill-neutral-100'
+                            }`}
+                          />
+                        ))}
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Inner Review Quote Box */}
+                  <div className="bg-[#f9faf7] border border-[#c4c7c7]/50 rounded-xl px-3.5 py-3 flex-grow">
+                    <p className="font-display-tech text-xs sm:text-sm text-[#191c1b] leading-relaxed italic">
+                      &ldquo;{review.review_text}&rdquo;
+                    </p>
+                  </div>
                 </div>
-              </div>
-            ))}
+              );
+            })}
           </div>
         </div>
       )}
